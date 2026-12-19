@@ -1,0 +1,1 @@
+{"name":"cosmic-alibi","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"dev":"node dev.js","test":"node --test test/*.test.js"}}
