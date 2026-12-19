@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Alibi: what caused your outage?</title>
+<meta name="description" content="Pick an outage date and question three suspects: the nearest asteroid, the sun and GitHub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23f2b01e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Cosmic Alibi</h1>
+    <p>Production went down and someone wants a cause. Pick the date and question three suspects.</p>
+    <form id="form">
+      <label for="date">Outage date (UTC)</label>
+      <div class="row"><input id="date" type="date" min="2015-01-01" required><button>Question them</button></div>
+      <div class="cases"><span>Or reopen a case:</span>
+        <button type="button" data-d="2024-05-11">11 May 2024</button>
+        <button type="button" data-d="2023-01-27">27 Jan 2023</button>
+        <button type="button" data-d="yesterday">Yesterday</button></div>
+    </form>
+  </header>
+
+  <section id="result" aria-live="polite" aria-busy="true">
+    <div class="verdict"><h2 id="headline">Questioning the suspects…</h2><p id="line"></p></div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <details class="how"><summary>How suspicion is scored</summary>
+    <p>The wall runs from 0 to 100, and 50 or more makes someone the culprit. GitHub scores 60 for a minor incident, 85 for a major one and 100 for a critical one. The sun scores its highest Kp reading that day as a share of 9, so a geomagnetic storm (Kp 5) starts at 56. The asteroid scores 50 if it passes closer than the Moon and less the further away it is.</p>
+    <p>The data is real and the detective work is a joke: a match on the date does not prove a cause. GitHub's status page only lists its latest 50 incidents, so older dates show “no statement”.</p>
+  </details>
+  <footer>Data: NASA NeoWs, GFZ Potsdam Kp index (CC BY 4.0), GitHub Status. Made by <a href="https://github.com/raushan0007">Raushan Kumar Gupta</a>, built with help from Claude.</footer>
+</main>
+
+<button id="open" class="tab" aria-expanded="false" aria-controls="inspector">Request Inspector</button>
+<aside id="inspector" hidden aria-label="Request Inspector">
+  <div class="ihead"><h2>Request Inspector</h2><button id="close" aria-label="Close the Request Inspector">Close</button></div>
+  <p id="flow"></p>
+  <div id="pipes"></div>
+  <h3>The reply your browser got</h3>
+  <pre id="reply" tabindex="0"></pre>
+  <button id="check">Check for leaked keys</button>
+  <ul id="checks" aria-live="polite"></ul>
+</aside>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
